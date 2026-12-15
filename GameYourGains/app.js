@@ -11,6 +11,10 @@ const nivelesguardados = localStorage.getItem("contadorniveles");
 let contadorniveles = Number(nivelesguardados ?? 0);
 let nivel = calcularnivel(contadorentrenamientos);
 nivelesadquiridos.textContent = nivel;
+//Última sesión
+const ultimases = document.querySelector("#ultima-sesion");
+//Historial de sesiones
+const histsesiones=[];
 
 function iniciarentrenamiento(){
     if(entrenamientoactivo){
@@ -22,6 +26,13 @@ function iniciarentrenamiento(){
         nivel = calcularnivel(contadorentrenamientos);
         localStorage.setItem("contadorniveles", nivel);
         nivelesadquiridos.textContent = nivel;
+        let sesion = {
+            numero: contadorentrenamientos,
+            nombre: "Tirón y front lever",
+        };
+        histsesiones.push(sesion);
+        ultimases.textContent="#"+sesion.numero+" · "+sesion.nombre;
+        console.table(histsesiones);
     }
     else{
         boton.textContent="Terminar entrenamiento";
