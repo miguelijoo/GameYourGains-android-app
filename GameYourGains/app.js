@@ -17,30 +17,30 @@ const ultimases = document.querySelector("#ultima-sesion");
 const histsesiones=[];
 
 function iniciarentrenamiento(){
-    if(entrenamientoactivo){
+    if(entrenamientoactivo){ //El entrenamiento está en curso y se le da clic a "terminar entrenamiento"
         entrenamientoactivo=false;
-        boton.textContent="Empezar entrenamiento";
+        boton.textContent="Empezar entrenamiento"; //Se cambia el texto a comenzar entrenamiento
         contadorentrenamientos = contadorentrenamientos+1;
         localStorage.setItem("contadorentrenamientos", String(contadorentrenamientos)); //Se guarda en la variable dentro del storage y se mete como valor el del contador
-        entrenamientoscompletados.textContent = contadorentrenamientos;
-        nivel = calcularnivel(contadorentrenamientos);
-        localStorage.setItem("contadorniveles", nivel);
-        nivelesadquiridos.textContent = nivel;
-        let sesion = {
+        entrenamientoscompletados.textContent = contadorentrenamientos; //Se cambia el texto en la parte de html con la id correspondiente
+        nivel = calcularnivel(contadorentrenamientos); //Se llama a calcularnivel
+        localStorage.setItem("contadorniveles", nivel); //Se guarda en esa variable de localstorage
+        nivelesadquiridos.textContent = nivel; //Se cambia el texto de los niveles en el html
+        let sesion = { //Dato compuesto con el contador y el nombre
             numero: contadorentrenamientos,
             nombre: "Tirón y front lever",
         };
-        histsesiones.push(sesion);
-        ultimases.textContent="#"+sesion.numero+" · "+sesion.nombre;
-        console.table(histsesiones);
+        histsesiones.push(sesion); //Se envía al fondo del array que sirve como historial de sesiones
+        ultimases.textContent="#"+sesion.numero+" · "+sesion.nombre; //Se cambia el texto de la última sesión a esto
+        console.table(histsesiones); //En la consola del navegador hay una tabla con el historial completo OJO: aplica a la sesión actual del navegador, una vez se sale, esta tabla de consola no se guarda
     }
-    else{
+    else{ //Se hace clic en empezar entrenamiento cuando pone "comenzar entrenamiento"
         boton.textContent="Terminar entrenamiento";
         entrenamientoactivo=true;
     }
 }
 
-function calcularnivel(contador){
+function calcularnivel(contador){ //Se asigna nivel
     if(0<=contador && contador<=2){
         return 1;
     }
